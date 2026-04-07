@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Foto 3x4</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Foto para documento</p>
+        <h1>Monte fotos 3x4 e distribua em qualquer papel</h1>
+        <p class="hero-copy">
+          Envie uma imagem, ajuste o enquadramento e gere uma folha pronta para imprimir
+          com quantas fotos 3x4 couberem no papel escolhido.
+        </p>
+      </div>
+      <button class="print-button desktop-only" id="printButtonTop" type="button">Imprimir folha</button>
+    </section>
+
+    <section class="layout">
+      <aside class="panel controls">
+        <div class="control-group">
+          <label for="imageInput">Escolha a foto</label>
+          <input id="imageInput" type="file" accept="image/*">
+        </div>
+
+        <div class="control-group">
+          <label for="paperSize">Tamanho do papel</label>
+          <select id="paperSize">
+            <option value="100x150">10 x 15 cm</option>
+            <option value="a4" selected>A4</option>
+            <option value="letter">Carta</option>
+            <option value="130x180">13 x 18 cm</option>
+            <option value="custom">Personalizado</option>
+          </select>
+        </div>
+
+        <div class="control-row custom-size hidden" id="customPaperFields">
+          <div class="control-group">
+            <label for="paperWidth">Largura (cm)</label>
+            <input id="paperWidth" type="number" min="4" max="100" step="0.1" value="21">
+          </div>
+          <div class="control-group">
+            <label for="paperHeight">Altura (cm)</label>
+            <input id="paperHeight" type="number" min="4" max="100" step="0.1" value="29.7">
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-group">
+            <label for="orientation">Orientação</label>
+            <select id="orientation">
+              <option value="portrait" selected>Retrato</option>
+              <option value="landscape">Paisagem</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="copies">Quantidade</label>
+            <input id="copies" type="number" min="1" max="200" value="8">
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-group">
+            <label for="spacing">Espaçamento (mm)</label>
+            <input id="spacing" type="number" min="0" max="20" step="0.5" value="3">
+          </div>
+          <div class="control-group">
+            <label for="margin">Margem (mm)</label>
+            <input id="margin" type="number" min="0" max="30" step="0.5" value="8">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="zoom">Zoom da foto</label>
+          <input id="zoom" type="range" min="1" max="3" step="0.01" value="1">
+        </div>
+
+        <div class="help-box">
+          <strong>Como ajustar:</strong>
+          <p>Arraste a imagem dentro do quadro para centralizar o rosto. O recorte sempre mantém a proporção 3x4.</p>
+        </div>
+
+        <button class="print-button mobile-only" id="printButtonBottom" type="button">Imprimir folha</button>
+      </aside>
+
+      <section class="workspace">
+        <div class="panel editor-panel">
+          <div class="section-header">
+            <h2>Recorte 3x4</h2>
+            <span id="statusText">Envie uma imagem para começar</span>
+          </div>
+          <div class="crop-stage" id="cropStage">
+            <canvas id="cropCanvas" width="360" height="480" aria-label="Prévia da foto 3x4"></canvas>
+            <div class="crop-overlay">
+              <span>3 x 4 cm</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel sheet-panel">
+          <div class="section-header">
+            <h2>Folha para impressão</h2>
+            <span id="sheetInfo">Aguardando imagem</span>
+          </div>
+          <div class="sheet-preview-wrap">
+            <div class="sheet-preview" id="sheetPreview">
+              <div class="sheet-grid" id="sheetGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
